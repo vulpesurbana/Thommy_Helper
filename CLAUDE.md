@@ -20,6 +20,9 @@ international bleiben); mit dem Nutzer weiterhin Deutsch sprechen.
 - Overlay wird daher eine GNOME-Shell-Erweiterung (GJS, ES-Module), die mit dem
   Python-Prüf-Dienst kommuniziert
 - Tier-Zuordnung: Otter = Rechtschreibung, Seelöwe = Grammatik/Stil, Waschbär = Code
+- Helix: erst auf Standardeinstellungen abbilden, aber erweiterbar machen
+  (Konfiguration in ~/.config/thommy-helper/config.toml, Editor-Profile in thommy/editors/).
+  Code-Fehler kommen per LSP-Proxy (thommy-lsp-proxy), in Helix-Fenstern kein LanguageTool.
 
 ## Annahmen (noch vom Nutzer zu bestätigen)
 

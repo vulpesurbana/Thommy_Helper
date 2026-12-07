@@ -10,10 +10,14 @@
   │ OCR (Tesseract)       │  text + position of every word
   └───────────┬───────────┘
               ▼
-  ┌───────────────────────┐     ┌──────────────────────┐
-  │ Checkers              │◄────│ LSP proxy (Helix)    │  planned
-  │ LanguageTool, code    │     └──────────────────────┘
-  └───────────┬───────────┘
+  ┌───────────────────────┐
+  │ Editor profiles       │  is this Helix? → place LSP diagnostics
+  └───────────┬───────────┘         ▲
+              │ no editor          │ diagnostics store
+              ▼                     │
+  ┌───────────────────────┐   ┌─────┴────────────────┐
+  │ LanguageTool          │   │ LSP proxy            │◄── Helix ↔ language server
+  └───────────┬───────────┘   └──────────────────────┘
               ▼
   Errors with screen position + animal
               │
@@ -30,9 +34,12 @@
 | Text recognition | `thommy/ocr.py` | done |
 | Text checking | `thommy/checkers.py` | done (LanguageTool) |
 | Checker service | `thommy/service.py` | done |
+| Configuration | `thommy/config.py` | done |
+| LSP proxy | `thommy/lsp_proxy.py` | done |
+| Diagnostics store | `thommy/diagnostics.py` | done |
+| Editor profiles | `thommy/editors/` | done (Helix) |
 | Animals | `assets/animals/` | done |
 | Overlay (GNOME Shell extension) | – | open |
-| LSP proxy for Helix | – | open |
 
 ## Decisions
 
@@ -44,7 +51,13 @@
 - **Code errors via an LSP proxy:** Helix receives diagnostics from language servers.
   A proxy between Helix and the language server reads these messages along the way,
   without changing Helix. The language server says **what** is wrong, and OCR finds
-  **where** it is on screen.
+  **where** it is on screen. Details: [Helix integration](helix-integration.md).
+- **Default first, extensible:** everything works with Helix's default setup;
+  deviations are set in the [configuration](configuration.md), and further editors
+  can be added as profiles in `thommy/editors/`.
+- **Local threshold for OCR:** screen text is binarized against its local
+  surroundings, so dim text (line numbers) and text on colored bars (status line)
+  are recognized as well.
 
 - **Target platform: Ubuntu 26.04 LTS with GNOME 50.** GNOME 50 is Wayland-only;
   there is no X11 session any more. Under Wayland, regular applications can neither
@@ -58,4 +71,5 @@
 ## Open questions
 
 - How the extension and the Python service communicate (e.g. D-Bus or a local socket)
+- Relative line numbers and soft wrap in Helix
 - Other desktops (KDE Plasma etc.) are not a target for now

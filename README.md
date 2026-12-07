@@ -10,8 +10,8 @@ A desktop overlay for Ubuntu Linux (26.04 LTS, GNOME) that helps you check code 
 Whenever Thommy Helper finds a mistake, a little comic raccoon, sea lion or
 otter pops up right next to it and explains in a speech bubble what's wrong.
 
-> **Status:** early development. The checker service (text recognition + checking)
-> works; the overlay has not been built yet.
+> **Status:** early development. The checker service (text recognition, LanguageTool,
+> Helix integration) works; the overlay has not been built yet.
 
 ## What it looks like
 
@@ -34,7 +34,9 @@ otter pops up right next to it and explains in a speech bubble what's wrong.
 - **Works in any application:** Thommy Helper reads the screen using text
   recognition (OCR), so it needs no integration with individual programs.
 - **Spelling and grammar** via LanguageTool, running locally on your machine
-- **Code errors** from the Helix editor via its language servers (planned)
+- **Code errors in [Helix](docs/helix-integration.md):** diagnostics from the
+  language servers Helix already uses, placed exactly on the faulty code.
+  Works with Helix's default setup; other editors can be added as profiles.
 - **Comic animals at the error:** the animal hops next to the wrong word,
   strikes it through and shows the correction in a speech bubble.
   Each animal stands for one type of error:
@@ -49,16 +51,17 @@ otter pops up right next to it and explains in a speech bubble what's wrong.
 
 ```bash
 sudo apt install tesseract-ocr tesseract-ocr-deu
-pip install -r requirements.txt
+pip install -e .
 
 # text recognition only
-python -m thommy.service screenshot.png --ocr-only
+thommy-check screenshot.png --ocr-only
 
 # text recognition + checking (requires a running LanguageTool server)
-python -m thommy.service screenshot.png
+thommy-check screenshot.png
 ```
 
-See the [installation guide](docs/installation.md) for setting up LanguageTool.
+See the [installation guide](docs/installation.md) for setting up LanguageTool
+and the [Helix integration](docs/helix-integration.md) for code errors.
 
 ## Documentation
 
@@ -67,6 +70,8 @@ See the [installation guide](docs/installation.md) for setting up LanguageTool.
 | [Installation](docs/installation.md) | Requirements and setup on Ubuntu |
 | [Architecture](docs/architecture.md) | How the building blocks fit together |
 | [Checker service](docs/checker-service.md) | Text recognition, checking, output format |
+| [Helix integration](docs/helix-integration.md) | Code errors from Helix's language servers |
+| [Configuration](docs/configuration.md) | All settings and their defaults |
 | [Animals](docs/animals.md) | The comic animals, their roles and the animation |
 | [Development](docs/development.md) | Project structure, tests, roadmap |
 
@@ -74,8 +79,8 @@ See the [installation guide](docs/installation.md) for setting up LanguageTool.
 
 - [x] Comic animals as SVG
 - [x] Checker service: text recognition with word positions + LanguageTool
+- [x] LSP proxy + Helix profile for code errors
 - [ ] Overlay as a GNOME Shell extension: an animal appears on a keyboard shortcut
 - [ ] Screenshot of the active window → animals at real error positions
-- [ ] LSP proxy for code errors from Helix
 - [ ] Animation: animal strikes through the wrong word, speech bubble with correction
 - [ ] Polish: continuous mode, settings

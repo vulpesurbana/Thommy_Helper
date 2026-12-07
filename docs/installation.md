@@ -22,8 +22,11 @@ Python 3.11 or newer.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -e .
 ```
+
+This installs the commands `thommy-check` (checker service) and
+`thommy-lsp-proxy` (for the [Helix integration](helix-integration.md)).
 
 ## 3. LanguageTool (spelling and grammar)
 
@@ -47,9 +50,13 @@ Use `--languagetool` to point it at a different address.
 ## 4. Try it
 
 ```bash
-python -m thommy.service screenshot.png --ocr-only
-python -m thommy.service screenshot.png
+thommy-check screenshot.png --ocr-only
+thommy-check screenshot.png
 ```
+
+## 5. Helix (optional)
+
+See [Helix integration](helix-integration.md).
 
 ## A note on Wayland
 

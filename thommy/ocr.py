@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 import pytesseract
-from PIL import Image, ImageOps, ImageStat
+from PIL import Image, ImageChops, ImageFilter, ImageOps, ImageStat
 
 
 @dataclass(frozen=True)
@@ -55,21 +55,35 @@ class Line:
         return [w for w in self.words if w.start < max(end, start + 1) and w.end > start]
 
 
-def _prepare(image: Image.Image, scale: float) -> Image.Image:
-    """Grayscale, invert dark themes and scale up.
+def _binarize(gray: Image.Image, radius: int = 20, margin: int = 35) -> Image.Image:
+    """Turn the image into pure black text on white with a local threshold.
 
-    Screen text is often small; Tesseract recognizes it much better when
-    it is scaled up and dark on light.
+    Every pixel is compared with the average of its surroundings: a pixel
+    clearly darker than its neighbourhood becomes black, everything else
+    white. This handles dim text (line numbers, comments) and text on colored
+    bars (status lines, tabs) alike, where one global threshold fails.
+    """
+    local_mean = gray.filter(ImageFilter.BoxBlur(radius))
+    darker = ImageChops.subtract(local_mean, gray)  # > 0 where pixel is darker than its surroundings
+    return darker.point(lambda v: 0 if v > margin else 255)
+
+
+def _prepare(image: Image.Image, scale: float) -> Image.Image:
+    """Grayscale, invert dark themes, boost contrast, scale up and binarize.
+
+    Screen text is often small and sometimes dim; Tesseract recognizes it much
+    better when it is scaled up and solid black on white.
     """
     gray = ImageOps.grayscale(image)
     if ImageStat.Stat(gray).mean[0] < 110:  # dark background, e.g. a terminal
         gray = ImageOps.invert(gray)
+    gray = ImageOps.autocontrast(gray, cutoff=1)
     if scale != 1:
         gray = gray.resize(
             (round(gray.width * scale), round(gray.height * scale)),
             Image.LANCZOS,
         )
-    return gray
+    return _binarize(gray)
 
 
 def recognize(
@@ -78,17 +92,19 @@ def recognize(
     scale: float = 2.0,
     min_confidence: float = 30.0,
     offset: tuple[int, int] = (0, 0),
+    psm: int = 3,
 ) -> list[Line]:
     """Recognize text in the image and return lines with word positions.
 
     ``offset`` is the position of the captured area on screen, so that the
-    boxes come back in screen coordinates.
+    boxes come back in screen coordinates. ``psm`` is Tesseract's page
+    segmentation mode (3 = automatic, 6 = one uniform block of text).
     """
     prepared = _prepare(image, scale)
     data = pytesseract.image_to_data(
         prepared,
         lang=languages,
-        config="--psm 3",
+        config=f"--psm {psm}",
         output_type=pytesseract.Output.DICT,
     )
 
@@ -117,3 +133,15 @@ def recognize(
         result.append(line)
     result.sort(key=lambda l: (l.box.y, l.box.x))
     return result
+
+
+def recognize_region(image: Image.Image, box: Box, offset: tuple[int, int] = (0, 0),
+                     **kwargs) -> list[Line]:
+    """Recognize text in one region of the image only.
+
+    The region gets its own contrast threshold, which helps with text on
+    colored bars (status lines, tabs, buttons).
+    """
+    crop = image.crop((box.x, box.y, box.x + box.w, box.y + box.h))
+    kwargs.setdefault("psm", 6)
+    return recognize(crop, offset=(offset[0] + box.x, offset[1] + box.y), **kwargs)

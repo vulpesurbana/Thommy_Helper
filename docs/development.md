@@ -12,9 +12,16 @@ thommy_helper/
 ├── thommy/
 │   ├── ocr.py             text recognition with word positions
 │   ├── checkers.py        checker interface + LanguageTool
-│   └── service.py         checker service and command line
+│   ├── service.py         checker service and command line (thommy-check)
+│   ├── config.py          configuration with defaults
+│   ├── lsp_proxy.py       LSP proxy (thommy-lsp-proxy)
+│   ├── diagnostics.py     store for language server diagnostics
+│   └── editors/
+│       ├── __init__.py    editor profile interface
+│       └── helix.py       Helix profile
 ├── tests/                 tests (pytest)
 ├── CLAUDE.md              notes for Claude
+├── pyproject.toml
 └── requirements.txt
 ```
 
@@ -25,8 +32,16 @@ pip install pytest
 python -m pytest
 ```
 
-The tests need Tesseract with German language data and the DejaVu Sans font
-(`fonts-dejavu-core`), but no LanguageTool server: the tests use a stand-in checker.
+The tests need Tesseract with German language data and the DejaVu fonts
+(`fonts-dejavu-core`), but no LanguageTool server, language server or Helix:
+they use a stand-in checker, a fake language server and rendered Helix-like
+screenshots at font sizes from 11 to 28 px.
+
+## Adding an editor
+
+Write a profile with `detect(lines, image, offset) -> EditorView | None` and
+`locate(view, diagnostic) -> Box | None` in `thommy/editors/`, register it in
+`build_profiles` and add its options to `DEFAULTS["editors"]` in `config.py`.
 
 ## Doc animations
 
@@ -47,6 +62,6 @@ Every code change is reflected in the README and the relevant files under
 2. ~~Checker service: OCR with word positions + LanguageTool~~
 3. Overlay as a GNOME Shell extension: an animal appears on a keyboard shortcut
 4. Screenshot of the active window → animals at real error positions
-5. LSP proxy for code errors from Helix
+5. ~~LSP proxy + Helix profile for code errors~~
 6. Animation: animal strikes through the wrong word, speech bubble with correction
 7. Polish: continuous mode, settings

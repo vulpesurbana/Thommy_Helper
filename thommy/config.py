@@ -1,0 +1,79 @@
+"""Configuration.
+
+Defaults match a standard setup. Anything can be overridden in
+``~/.config/thommy-helper/config.toml``; only the keys you set change.
+
+Example:
+
+    [editors.helix]
+    gutter_after_numbers = 2
+
+    [sources]
+    typos = "spelling"
+"""
+
+from __future__ import annotations
+
+import copy
+import os
+import tomllib
+from pathlib import Path
+
+DEFAULTS: dict = {
+    "languagetool": {"url": "http://localhost:8081"},
+    # error kind → animal
+    "animals": {
+        "spelling": "otter",
+        "grammar": "sea_lion",
+        "style": "sea_lion",
+        "code": "raccoon",
+    },
+    # diagnostic source (lower case) → error kind; everything else is "code"
+    "sources": {
+        "typos": "spelling",
+        "typos-lsp": "spelling",
+        "harper": "grammar",
+        "harper-ls": "grammar",
+    },
+    "diagnostics": {
+        # 1 = errors only, 2 = + warnings, 3 = + info, 4 = + hints
+        "max_severity": 2,
+    },
+    "editors": {
+        "helix": {
+            "enabled": True,
+            # mode names shown at the start of Helix's status line
+            "mode_names": ["NOR", "INS", "SEL"],
+            # Helix default: absolute line numbers ("relative" not supported yet)
+            "line_numbers": "absolute",
+            # columns between the line number and the text
+            # (default gutters: line-numbers, spacer, diff → 2)
+            "gutter_after_numbers": 2,
+            # skip LanguageTool for windows showing Helix (code would be flagged)
+            "skip_text_check": True,
+        },
+    },
+}
+
+
+def config_path() -> Path:
+    base = os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config"
+    return Path(base) / "thommy-helper" / "config.toml"
+
+
+def _merge(base: dict, override: dict) -> dict:
+    for key, value in override.items():
+        if isinstance(value, dict) and isinstance(base.get(key), dict):
+            _merge(base[key], value)
+        else:
+            base[key] = value
+    return base
+
+
+def load(path: Path | None = None) -> dict:
+    config = copy.deepcopy(DEFAULTS)
+    path = path or config_path()
+    if path.exists():
+        with path.open("rb") as f:
+            _merge(config, tomllib.load(f))
+    return config
