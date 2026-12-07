@@ -1,51 +1,58 @@
 # Installation
 
-Thommy Helper targets **Ubuntu 26.04 LTS** with the default GNOME desktop.
+Thommy Helper targets **NixOS**. The repository is a Nix flake: it provides the
+package (with Tesseract and its German and English language data) and a
+development shell.
 
-## 1. Text recognition (Tesseract)
+## 1. Try it without installing
 
 ```bash
-sudo apt install tesseract-ocr tesseract-ocr-deu
+nix run github:vulpesurbana/Thommy_Helper -- screenshot.png --ocr-only
 ```
 
-`tesseract-ocr-deu` adds the German language data; English is included by default.
-Check:
+## 2. Install on NixOS
 
-```bash
-tesseract --list-langs   # should include deu and eng
-```
+Add the flake to your system flake and install the package:
 
-## 2. Python packages
+```nix
+# flake.nix of your system
+{
+  inputs.thommy-helper.url = "github:vulpesurbana/Thommy_Helper";
 
-Python 3.11 or newer.
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e .
+  outputs = { nixpkgs, thommy-helper, ... }: {
+    nixosConfigurations.my-machine = nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      modules = [
+        ./configuration.nix
+        ({ pkgs, ... }: {
+          environment.systemPackages = [
+            thommy-helper.packages.${pkgs.system}.default
+          ];
+        })
+      ];
+    };
+  };
+}
 ```
 
 This installs the commands `thommy-check` (checker service) and
 `thommy-lsp-proxy` (for the [Helix integration](helix-integration.md)).
+Tesseract with German and English is included; nothing else is needed for
+text recognition.
 
 ## 3. LanguageTool (spelling and grammar)
 
-LanguageTool runs as a local server, so your text never leaves your machine.
-It requires Java:
+NixOS has a module for the LanguageTool server. It runs locally, so your text
+never leaves your machine:
 
-```bash
-sudo apt install default-jre
+```nix
+# configuration.nix
+services.languagetool.enable = true;   # listens on localhost:8081
 ```
 
-Download LanguageTool from [languagetool.org](https://languagetool.org/download/),
-unpack it and start the server:
-
-```bash
-java -cp languagetool-server.jar org.languagetool.server.HTTPServer --port 8081
-```
-
-Thommy Helper expects the server at `http://localhost:8081` by default.
-Use `--languagetool` to point it at a different address.
+Thommy Helper expects the server at `http://localhost:8081`, which is the
+module's default. A different address can be set in the
+[configuration](configuration.md) or with `--languagetool`.
 
 ## 4. Try it
 
@@ -56,11 +63,32 @@ thommy-check screenshot.png
 
 ## 5. Helix (optional)
 
-See [Helix integration](helix-integration.md).
+See [Helix integration](helix-integration.md). With Home Manager, the
+`languages.toml` settings go into `programs.helix.languages`.
+
+## Development shell
+
+```bash
+git clone https://github.com/vulpesurbana/Thommy_Helper
+cd Thommy_Helper
+nix develop          # Python, Tesseract (deu+eng), LanguageTool, DejaVu fonts
+python -m pytest
+```
+
+## Other distributions
+
+Thommy Helper is plain Python and also runs elsewhere. You need Tesseract
+with German data, Python ≥ 3.11 and optionally Java for LanguageTool, e.g.
+on Debian/Ubuntu:
+
+```bash
+sudo apt install tesseract-ocr tesseract-ocr-deu default-jre
+pip install -e .
+```
 
 ## A note on Wayland
 
-Ubuntu 26.04 runs GNOME 50, which is Wayland-only. There, regular applications may
+GNOME is Wayland-only since version 50. There, regular applications may
 neither draw freely positioned overlays nor take screenshots without asking.
 That's why the overlay will be a GNOME Shell extension (not built yet, see
 [Architecture](architecture.md#decisions)).

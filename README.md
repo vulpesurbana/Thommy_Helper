@@ -6,7 +6,7 @@
   <img src="assets/animals/otter.svg" width="64" alt="Otter">
 </p>
 
-A desktop overlay for Ubuntu Linux (26.04 LTS, GNOME) that helps you check code and text.
+A desktop overlay for NixOS (GNOME) that helps you check code and text.
 Whenever Thommy Helper finds a mistake, a little comic raccoon, sea lion or
 otter pops up right next to it and explains in a speech bubble what's wrong.
 
@@ -50,24 +50,22 @@ otter pops up right next to it and explains in a speech bubble what's wrong.
 ## Quick start
 
 ```bash
-sudo apt install tesseract-ocr tesseract-ocr-deu
-pip install -e .
+# try it (Nix flake; includes Tesseract with German and English)
+nix run github:vulpesurbana/Thommy_Helper -- screenshot.png --ocr-only
 
-# text recognition only
-thommy-check screenshot.png --ocr-only
-
-# text recognition + checking (requires a running LanguageTool server)
-thommy-check screenshot.png
+# text recognition + checking (requires a running LanguageTool server,
+# on NixOS: services.languagetool.enable = true;)
+nix run github:vulpesurbana/Thommy_Helper -- screenshot.png
 ```
 
-See the [installation guide](docs/installation.md) for setting up LanguageTool
+See the [installation guide](docs/installation.md) for installing it on NixOS, setting up LanguageTool
 and the [Helix integration](docs/helix-integration.md) for code errors.
 
 ## Documentation
 
 | Document | Contents |
 |---|---|
-| [Installation](docs/installation.md) | Requirements and setup on Ubuntu |
+| [Installation](docs/installation.md) | Setup on NixOS (flake), LanguageTool, other distributions |
 | [Architecture](docs/architecture.md) | How the building blocks fit together |
 | [Checker service](docs/checker-service.md) | Text recognition, checking, output format |
 | [Helix integration](docs/helix-integration.md) | Code errors from Helix's language servers |

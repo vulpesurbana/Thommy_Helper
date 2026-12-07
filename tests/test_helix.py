@@ -6,7 +6,9 @@ from thommy.diagnostics import Diagnostic, DiagnosticsStore
 from thommy.editors.helix import HelixProfile
 from thommy.service import CheckerService
 
-MONO = "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf"
+from fonts import font
+
+MONO = font("DejaVuSansMono.ttf")
 
 CODE = [
     "def average(values):",

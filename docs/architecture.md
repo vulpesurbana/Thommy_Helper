@@ -60,9 +60,12 @@
   surroundings, so dim text (line numbers) and text on colored bars (status line)
   are recognized as well.
 
-- **Target platform: Ubuntu 26.04 LTS with GNOME 50.** GNOME 50 is Wayland-only;
+- **Target platform: NixOS with GNOME.** GNOME is Wayland-only since version 50;
   there is no X11 session any more. Under Wayland, regular applications can neither
   draw a freely positioned overlay nor take screenshots without asking.
+- **Packaging as a Nix flake:** `flake.nix` provides the package (Tesseract with
+  German and English data included) and a development shell. LanguageTool runs via
+  NixOS's `services.languagetool` module.
 - **Overlay as a GNOME Shell extension:** the extension runs inside GNOME Shell, so it
   may draw on top of all windows and take screenshots. It handles the overlay,
   animations and the keyboard shortcut, and talks to the Python checker service

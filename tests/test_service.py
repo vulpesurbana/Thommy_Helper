@@ -7,7 +7,9 @@ from thommy import ocr
 from thommy.checkers import LanguageToolChecker, Match
 from thommy.service import check_image
 
-FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+from fonts import font
+
+FONT = font("DejaVuSans.ttf")
 
 
 def image_with_text(lines, dark=False, size=16):

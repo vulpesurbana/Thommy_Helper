@@ -18,7 +18,9 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 ANIMALS = ROOT / "assets" / "animals"
 TARGET = ROOT / "docs" / "images"
-FONTS = Path("/usr/share/fonts/truetype/dejavu")
+import sys
+sys.path.insert(0, str(ROOT / "tests"))
+from fonts import font  # noqa: E402  (finds DejaVu on any distribution)
 
 FPS = 25
 W, H = 640, 210
@@ -58,8 +60,8 @@ def bubble(draw, x, y, text, font):
 
 
 def scene(filename, animal, lines, error_line, error_word, correction, dark, mono, gutter=False):
-    font = ImageFont.truetype(str(FONTS / ("DejaVuSansMono.ttf" if mono else "DejaVuSans.ttf")), 22)
-    bfont = ImageFont.truetype(str(FONTS / "DejaVuSans.ttf"), 16)
+    font = ImageFont.truetype(font("DejaVuSansMono.ttf" if mono else "DejaVuSans.ttf"), 22)
+    bfont = ImageFont.truetype(font("DejaVuSans.ttf"), 16)
     bg = (40, 42, 54) if dark else (255, 255, 255)
     fg = (230, 230, 230) if dark else (30, 30, 30)
     animal_img = load_animal(animal)

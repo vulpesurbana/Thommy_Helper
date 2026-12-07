@@ -22,6 +22,7 @@ thommy_helper/
 │       └── helix.py       Helix profile
 ├── tests/                 tests (pytest)
 ├── CLAUDE.md              notes for Claude
+├── flake.nix              Nix package + development shell
 ├── pyproject.toml
 └── requirements.txt
 ```
@@ -29,12 +30,15 @@ thommy_helper/
 ## Tests
 
 ```bash
-pip install pytest
+nix develop        # on NixOS: everything the tests need
 python -m pytest
 ```
 
-The tests need Tesseract with German language data and the DejaVu fonts
-(`fonts-dejavu-core`), but no LanguageTool server, language server or Helix:
+Without Nix: `pip install -e . pytest`, plus Tesseract with German data and the
+DejaVu fonts. The tests find the fonts via `fc-list`; `THOMMY_FONT_DIR` overrides that.
+
+The tests need Tesseract with German language data and the DejaVu fonts, but no
+LanguageTool server, language server or Helix:
 they use a stand-in checker, a fake language server and rendered Helix-like
 screenshots at font sizes from 11 to 28 px, with absolute and relative line
 numbers, soft wrap and tabs.

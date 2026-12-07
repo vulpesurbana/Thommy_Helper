@@ -12,11 +12,13 @@ international bleiben); mit dem Nutzer weiterhin Deutsch sprechen.
 ## Getroffene Entscheidungen
 
 - Desktop-Overlay über alle Programme hinweg (kein Editor-Plugin, keine Web-App)
-- Zielsystem: Ubuntu Linux (nicht Windows)
 - Texterfassung per OCR (Tesseract), nicht über Bedienungshilfen-Schnittstellen
 - Editor des Nutzers: Helix → Code-Fehler über einen LSP-Proxy abgreifen
 - Bei Fehlern erscheint ein Comic-Waschbär, -Seelöwe oder -Otter neben der Fehlerstelle
-- Zielsystem ist Ubuntu 26.04 LTS → GNOME 50, nur Wayland (keine X11-Sitzung mehr)
+- Zielsystem ist **NixOS** (vorher Ubuntu 26.04, vom Nutzer geändert). GNOME ist ab
+  Version 50 nur Wayland. Paketierung als Nix-Flake (flake.nix: Paket + devShell),
+  LanguageTool über services.languagetool. Nix-Builds sind hier nicht möglich
+  (kein Binary-Cache), nur `nix eval` gegen einen nixpkgs-Klon.
 - Overlay wird daher eine GNOME-Shell-Erweiterung (GJS, ES-Module), die mit dem
   Python-Prüf-Dienst kommuniziert
 - Tier-Zuordnung: Otter = Rechtschreibung, Seelöwe = Grammatik/Stil, Waschbär = Code
@@ -26,7 +28,7 @@ international bleiben); mit dem Nutzer weiterhin Deutsch sprechen.
 
 ## Annahmen (noch vom Nutzer zu bestätigen)
 
-- Desktop ist der Ubuntu-Standard GNOME (nicht KDE o. Ä.)
+- Desktop unter NixOS ist GNOME (nicht KDE o. Ä.)
 
 Code, Bezeichner und Kommentare sind auf Englisch.
 
