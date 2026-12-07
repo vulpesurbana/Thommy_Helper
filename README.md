@@ -11,10 +11,24 @@ Wenn Thommy Helper einen Fehler findet, taucht direkt daneben ein kleiner
 Comic-Waschbär, -Seelöwe oder -Otter auf und erklärt in einer Sprechblase,
 was nicht stimmt.
 
-<img src="docs/bilder/animation_otter.gif" width="480" alt="Otter streicht einen Tippfehler durch">
-
 > **Status:** frühe Entwicklung. Der Prüf-Dienst (Texterkennung + Prüfung) läuft,
 > das Overlay ist noch nicht gebaut.
+
+## So sieht es aus
+
+**Otter – Rechtschreibung**
+
+<img src="docs/bilder/animation_otter.gif" width="560" alt="Otter streicht einen Tippfehler durch">
+
+**Seelöwe – Grammatik und Stil**
+
+<img src="docs/bilder/animation_seeloewe.gif" width="560" alt="Seelöwe streicht einen Grammatikfehler durch">
+
+**Waschbär – Code**
+
+<img src="docs/bilder/animation_waschbaer.gif" width="560" alt="Waschbär streicht einen Code-Fehler in Helix durch">
+
+*(Vorschau der geplanten Animation)*
 
 ## Funktionen
 
