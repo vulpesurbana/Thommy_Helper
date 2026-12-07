@@ -40,6 +40,25 @@ weder frei platzierte Overlays zeichnen noch ohne Rückfrage Screenshots machen.
 Mögliche Lösung: eine GNOME-Shell-Erweiterung für Overlay und Screenshot,
 die mit einem Python-Hintergrunddienst (OCR, Prüfung) kommuniziert.
 
+## Prüf-Dienst ausprobieren
+
+Voraussetzungen unter Ubuntu:
+
+```
+sudo apt install tesseract-ocr tesseract-ocr-deu
+pip install -r requirements.txt
+```
+
+Für die Textprüfung muss ein LanguageTool-Server lokal laufen (Standard: Port 8081).
+
+```
+python -m thommy.pruefdienst screenshot.png --nur-ocr   # nur Texterkennung
+python -m thommy.pruefdienst screenshot.png             # Fehler als JSON
+```
+
+Jeder Fehler enthält Bildschirmposition, Nachricht, Vorschläge und das Tier.
+Vorläufige Zuordnung: Rechtschreibung → Otter, Grammatik/Stil → Seelöwe, Code → Waschbär.
+
 ## Fahrplan
 
 1. Overlay, in dem ein Tier per Tastenkürzel an einer Testposition erscheint
