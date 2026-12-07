@@ -20,14 +20,25 @@ Die Zuordnung ist vorläufig und steht an einer Stelle im Code:
 
 ## Animation: Wort durchstreichen (geplant)
 
+So soll es aussehen:
+
+![Otter streicht einen Tippfehler durch](bilder/animation_otter.gif)
+
+![Seelöwe streicht einen Grammatikfehler durch](bilder/animation_seeloewe.gif)
+
+![Waschbär streicht einen Code-Fehler in Helix durch](bilder/animation_waschbaer.gif)
+
+*(Vorschau; erzeugt mit `python scripts/doku_animation.py`)*
+
 Wenn ein Fehler gefunden wird, läuft diese Animation ab:
 
 1. **Auftauchen:** Das Tier hüpft links neben dem falschen Wort ins Bild.
 2. **Durchstreichen:** Das Tier rutscht über das Wort nach rechts. Hinter ihm
    entsteht ein roter, leicht handgezeichnet wirkender Strich durch das Wort.
-3. **Erklären:** Am Ende ein kleiner Hüpfer, dann erscheint eine Sprechblase
-   mit Fehlererklärung und Korrekturvorschlag.
-4. **Bleiben:** Der Strich bleibt sichtbar, bis der Text korrigiert ist
+3. **Erklären:** Eine Sprechblase mit Fehlererklärung und Korrekturvorschlag erscheint.
+4. **Platz machen:** Nach dem Durchstreichen hüpft das Tier ans Zeilenende,
+   damit es keinen Text verdeckt.
+5. **Bleiben:** Der Strich bleibt sichtbar, bis der Text korrigiert ist
    (nächster Scan findet den Fehler nicht mehr). Das Tier verschwindet nach
    ein paar Sekunden wieder.
 

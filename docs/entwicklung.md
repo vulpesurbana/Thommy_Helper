@@ -6,6 +6,9 @@
 thommy_helper/
 ├── assets/tiere/        Comic-Tiere (SVG)
 ├── docs/                Dokumentation
+│   └── bilder/          Animationen für die Doku
+├── scripts/
+│   └── doku_animation.py  erzeugt die Doku-Animationen
 ├── thommy/
 │   ├── ocr.py           Texterkennung mit Wortpositionen
 │   ├── pruefer.py       Prüfer-Schnittstelle + LanguageTool

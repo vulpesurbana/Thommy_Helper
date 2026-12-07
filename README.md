@@ -11,6 +11,8 @@ Wenn Thommy Helper einen Fehler findet, taucht direkt daneben ein kleiner
 Comic-Waschbär, -Seelöwe oder -Otter auf und erklärt in einer Sprechblase,
 was nicht stimmt.
 
+<img src="docs/bilder/animation_otter.gif" width="480" alt="Otter streicht einen Tippfehler durch">
+
 > **Status:** frühe Entwicklung. Der Prüf-Dienst (Texterkennung + Prüfung) läuft,
 > das Overlay ist noch nicht gebaut.
 
