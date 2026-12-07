@@ -1,13 +1,36 @@
 # Die Tiere
 
-| | Tier | Datei | Fehlerart |
-|---|---|---|---|
-| <img src="../assets/tiere/otter.svg" width="48"> | Otter | `assets/tiere/otter.svg` | Rechtschreibung |
-| <img src="../assets/tiere/seeloewe.svg" width="48"> | Seelöwe | `assets/tiere/seeloewe.svg` | Grammatik und Stil |
-| <img src="../assets/tiere/waschbaer.svg" width="48"> | Waschbär | `assets/tiere/waschbaer.svg` | Code |
+Jedes Tier steht für eine Fehlerart. Die Zuordnung ist vorläufig und steht
+an einer Stelle im Code: `TIERE` in `thommy/pruefdienst.py`.
 
-Die Zuordnung ist vorläufig und steht an einer Stelle im Code:
-`TIERE` in `thommy/pruefdienst.py`.
+## Otter – Rechtschreibung
+
+<img src="../assets/tiere/otter.svg" width="96" alt="Otter">
+
+Datei: `assets/tiere/otter.svg`. Der Otter kümmert sich um Tippfehler,
+Groß- und Kleinschreibung und Zusammenschreibung.
+
+![Otter streicht einen Tippfehler durch](bilder/animation_otter.gif)
+
+## Seelöwe – Grammatik und Stil
+
+<img src="../assets/tiere/seeloewe.svg" width="96" alt="Seelöwe">
+
+Datei: `assets/tiere/seeloewe.svg`. Der Seelöwe meldet Grammatik- und
+Zeichensetzungsfehler sowie Stilhinweise.
+
+![Seelöwe streicht einen Grammatikfehler durch](bilder/animation_seeloewe.gif)
+
+## Waschbär – Code
+
+<img src="../assets/tiere/waschbaer.svg" width="96" alt="Waschbär">
+
+Datei: `assets/tiere/waschbaer.svg`. Der Waschbär zeigt Fehler aus den
+Language Servern, z. B. im Editor Helix.
+
+![Waschbär streicht einen Code-Fehler in Helix durch](bilder/animation_waschbaer.gif)
+
+*(Animationen sind eine Vorschau; erzeugt mit `python scripts/doku_animation.py`.)*
 
 ## Format
 
@@ -19,16 +42,6 @@ Die Zuordnung ist vorläufig und steht an einer Stelle im Code:
   Otter mit Schraubenschlüssel und Terminal-Weste
 
 ## Animation: Wort durchstreichen (geplant)
-
-So soll es aussehen:
-
-![Otter streicht einen Tippfehler durch](bilder/animation_otter.gif)
-
-![Seelöwe streicht einen Grammatikfehler durch](bilder/animation_seeloewe.gif)
-
-![Waschbär streicht einen Code-Fehler in Helix durch](bilder/animation_waschbaer.gif)
-
-*(Vorschau; erzeugt mit `python scripts/doku_animation.py`)*
 
 Wenn ein Fehler gefunden wird, läuft diese Animation ab:
 
