@@ -11,7 +11,8 @@ thommy_helper/
 │   └── doc_animation.py   generates the doc animations
 ├── thommy/
 │   ├── ocr.py             text recognition with word positions
-│   ├── checkers.py        checker interface + LanguageTool
+│   ├── checkers.py        checker interface, LanguageTool, Harper, language router
+│   ├── language.py        German/English detection
 │   ├── service.py         checker service and command line (thommy-check)
 │   ├── config.py          configuration with defaults
 │   ├── lsp_proxy.py       LSP proxy (thommy-lsp-proxy)
@@ -41,7 +42,8 @@ The tests need Tesseract with German language data and the DejaVu fonts, but no
 LanguageTool server, language server or Helix:
 they use a stand-in checker, a fake language server and rendered Helix-like
 screenshots at font sizes from 11 to 28 px, with absolute and relative line
-numbers, soft wrap and tabs.
+numbers, soft wrap, tabs and single-digit line numbers; and a stand-in
+`harper-cli` that produces Harper's JSON format.
 
 ## Adding an editor
 

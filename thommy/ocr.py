@@ -93,6 +93,7 @@ def recognize(
     min_confidence: float = 30.0,
     offset: tuple[int, int] = (0, 0),
     psm: int = 3,
+    extra_config: str = "",
 ) -> list[Line]:
     """Recognize text in the image and return lines with word positions.
 
@@ -104,7 +105,7 @@ def recognize(
     data = pytesseract.image_to_data(
         prepared,
         lang=languages,
-        config=f"--psm {psm}",
+        config=f"--psm {psm} {extra_config}".strip(),
         output_type=pytesseract.Output.DICT,
     )
 

@@ -20,7 +20,7 @@ from PIL import Image
 
 from . import config as config_module
 from . import ocr
-from .checkers import Checker, LanguageToolChecker
+from .checkers import Checker, build_text_checker
 from .diagnostics import DiagnosticsStore
 from .editors import EditorProfile, build_profiles
 
@@ -40,7 +40,7 @@ class CheckerService:
                  store: DiagnosticsStore | None = None,
                  profiles: list[EditorProfile] | None = None):
         self.config = config or config_module.load()
-        self.checker = checker or LanguageToolChecker(self.config["languagetool"]["url"])
+        self.checker = checker or build_text_checker(self.config)
         self.store = store or DiagnosticsStore()
         self.profiles = profiles if profiles is not None else build_profiles(self.config)
 
@@ -60,17 +60,21 @@ class CheckerService:
 
     def check_editor(self, profile: EditorProfile, view) -> list[Issue]:
         """Place the language server diagnostics for the file shown in the editor."""
-        max_severity = self.config["diagnostics"]["max_severity"]
+        diag_cfg = self.config["diagnostics"]
+        by_source = {k.lower(): v for k, v in diag_cfg.get("max_severity_by_source", {}).items()}
         sources = {k.lower(): v for k, v in self.config["sources"].items()}
         issues = []
         for d in self.store.for_file(view.file):
+            source, server = d.source.lower(), d.server.lower()
+            max_severity = by_source.get(source, by_source.get(server, diag_cfg["max_severity"]))
             if d.severity > max_severity:
                 continue
             box = profile.locate(view, d)
             if box is None:
                 continue
-            kind = sources.get(d.source.lower(), sources.get(d.server.lower(), "code"))
-            issues.append(Issue(box, "", d.message, kind, self.animal_for(kind), []))
+            kind = (sources.get(f"{source}:{d.code.lower()}")
+                    or sources.get(source) or sources.get(server) or "code")
+            issues.append(Issue(box, d.text, d.message, kind, self.animal_for(kind), []))
         return issues
 
     def check_lines(self, lines: list[ocr.Line]) -> list[Issue]:

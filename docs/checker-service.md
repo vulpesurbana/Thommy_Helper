@@ -16,7 +16,7 @@ and returns every error it finds together with its position on screen.
    the language server diagnostics for the shown file are placed on screen
    instead, and LanguageTool is skipped. See [Helix integration](helix-integration.md).
 4. **Text check** (`CheckerService.check_lines`): otherwise all lines are joined
-   into one text and passed to the checker.
+   into one text and passed to the text checker (see below).
 5. **Map back:** each match is assigned to the affected words via its character
    position; their boxes give the error position.
 6. **Pick an animal** based on the error type (see [Animals](animals.md)).
@@ -70,6 +70,23 @@ from thommy.service import CheckerService
 service = CheckerService()          # loads ~/.config/thommy-helper/config.toml
 issues = service.check_image(Image.open("screenshot.png"), offset=(0, 0))
 ```
+
+## Text checkers
+
+| Checker | Languages | Notes |
+|---|---|---|
+| `HarperChecker` | English | Runs [`harper-cli`](https://github.com/Automattic/harper) locally; milliseconds per screen, no server, small memory footprint |
+| `LanguageToolChecker` | German, English, … | Talks to a local LanguageTool server |
+| `LanguageRouter` | – | Detects German or English per line (`thommy/language.py`) and sends each run of lines to the checker for that language |
+
+By default English goes to Harper and German to LanguageTool (see `[text]` in
+the [configuration](configuration.md)). If `harper-cli` is not installed,
+LanguageTool handles English as well.
+
+Harper is used through `harper-cli lint --format json`, which reports
+character offsets, the lint kind, a message and suggestions. Harper's lint
+kinds map to our error kinds: Spelling/Typo/Capitalization → `spelling`;
+Style/Readability/Redundancy/… → `style`; everything else → `grammar`.
 
 ## Custom checkers
 

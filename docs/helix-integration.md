@@ -65,25 +65,38 @@ args = ["pyright-langserver", "--stdio"]
 
 `hx --health <language>` shows which language servers Helix uses for a language.
 
-### Spelling in comments (optional)
+### Spelling and grammar in comments (recommended: Harper)
 
-Language servers such as `typos-lsp` (spelling) or `harper-ls` (spelling and
-grammar) also work through the proxy. Their diagnostics are shown by the
-otter or sea lion instead of the raccoon (see `sources` in the
-[configuration](configuration.md)).
+[`harper-ls`](https://github.com/Automattic/harper) checks English spelling
+and grammar in comments and docstrings of many languages and has an official
+Helix integration. Put it behind the proxy like any other language server:
+
+```toml
+[language-server.harper-ls]
+command = "thommy-lsp-proxy"
+args = ["harper-ls", "--stdio"]
+
+[[language]]
+name = "rust"
+language-servers = ["rust-analyzer", "harper-ls"]
+```
+
+Thommy Helper knows Harper's diagnostics: spelling (rule `SpellCheck`) is
+shown by the otter, everything else by the sea lion. `harper-ls` reports all
+diagnostics as hints by default; Thommy Helper shows them anyway
+(`max_severity_by_source` in the [configuration](configuration.md)).
+
+Other spell checkers work the same way, e.g. `typos-lsp`:
 
 ```toml
 [language-server.typos]
 command = "thommy-lsp-proxy"
 args = ["typos-lsp"]
-
-[[language]]
-name = "rust"
-language-servers = ["rust-analyzer", "typos"]
 ```
 
 Note that `language-servers` replaces Helix's default list for that language,
-so list all servers you want.
+so list all servers you want. On NixOS, `harper-ls` comes with the `harper`
+package.
 
 ## Supported Helix settings
 
@@ -110,6 +123,12 @@ position in the status line (e.g. `13:5`).
 Wrapped rows have no line number. The profile counts how many document lines
 fit between two numbered rows; rows left over are continuations of the line
 above. Their text starts after the wrap indicator.
+
+### Single-digit line numbers
+
+Tesseract tends to skip short, isolated text such as the line numbers 1–9.
+The gutter is therefore read a second time, digits only, and the numbers
+found there fill the gaps.
 
 ### Tabs and wide characters
 

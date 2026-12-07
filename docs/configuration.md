@@ -7,8 +7,19 @@ change; everything else keeps its default.
 ## Defaults
 
 ```toml
+# which checker handles text in which language: "harper" (English only,
+# fast, no server) or "languagetool" (needs a server); if harper-cli is
+# missing, LanguageTool is used instead
+[text]
+english = "harper"
+german = "languagetool"
+
 [languagetool]
 url = "http://localhost:8081"
+
+[harper]
+command = "harper-cli"
+dialect = "us"                       # us, uk, au, ca, …
 
 # error kind → animal
 [animals]
@@ -18,8 +29,9 @@ style = "sea_lion"
 code = "raccoon"
 
 # diagnostic source (as reported by the language server) → error kind
-# every source not listed here counts as "code"
+# every source not listed here counts as "code"; "source:code" matches one rule
 [sources]
+"harper:spellcheck" = "spelling"
 typos = "spelling"
 typos-lsp = "spelling"
 harper = "grammar"
@@ -28,6 +40,8 @@ harper-ls = "grammar"
 [diagnostics]
 # 1 = errors only, 2 = + warnings, 3 = + info, 4 = + hints
 max_severity = 2
+# per source; harper-ls reports everything as a hint by default
+max_severity_by_source = { harper = 4 }
 
 [editors.helix]
 enabled = true
@@ -40,6 +54,20 @@ wrap_indicator_width = 2             # columns of the soft-wrap indicator ("↪ 
 ```
 
 ## Examples
+
+Use LanguageTool for English too (e.g. without Harper installed on purpose):
+
+```toml
+[text]
+english = "languagetool"
+```
+
+British English for Harper:
+
+```toml
+[harper]
+dialect = "uk"
+```
 
 Show warnings and hints from language servers too:
 

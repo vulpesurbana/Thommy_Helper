@@ -25,6 +25,10 @@ international bleiben); mit dem Nutzer weiterhin Deutsch sprechen.
 - Helix: erst auf Standardeinstellungen abbilden, aber erweiterbar machen
   (Konfiguration in ~/.config/thommy-helper/config.toml, Editor-Profile in thommy/editors/).
   Code-Fehler kommen per LSP-Proxy (thommy-lsp-proxy), in Helix-Fenstern kein LanguageTool.
+- Harper (github.com/Automattic/harper, nur Englisch) wird wiederverwendet: harper-cli für
+  englischen Text, harper-ls für Kommentare in Helix. Deutsch weiter über LanguageTool,
+  Sprache wird pro Zeile erkannt (thommy/language.py). Harper konnte hier nicht gebaut
+  werden (Rust-Toolchain nicht erreichbar), getestet mit nachgebautem harper-cli.
 
 ## Annahmen (noch vom Nutzer zu bestätigen)
 

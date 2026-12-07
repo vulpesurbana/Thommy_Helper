@@ -20,7 +20,12 @@ import tomllib
 from pathlib import Path
 
 DEFAULTS: dict = {
+    # which checker handles text in which language:
+    # "harper" (English only, fast, no server) or "languagetool" (needs a server)
+    # if harper-cli is not installed, LanguageTool is used instead
+    "text": {"english": "harper", "german": "languagetool"},
     "languagetool": {"url": "http://localhost:8081"},
+    "harper": {"command": "harper-cli", "dialect": "us"},
     # error kind → animal
     "animals": {
         "spelling": "otter",
@@ -28,8 +33,10 @@ DEFAULTS: dict = {
         "style": "sea_lion",
         "code": "raccoon",
     },
-    # diagnostic source (lower case) → error kind; everything else is "code"
+    # diagnostic source (lower case) → error kind; everything else is "code".
+    # "source:code" entries match a single rule, e.g. Harper's spell check
     "sources": {
+        "harper:spellcheck": "spelling",
         "typos": "spelling",
         "typos-lsp": "spelling",
         "harper": "grammar",
@@ -38,6 +45,8 @@ DEFAULTS: dict = {
     "diagnostics": {
         # 1 = errors only, 2 = + warnings, 3 = + info, 4 = + hints
         "max_severity": 2,
+        # per source; harper-ls reports everything as a hint by default
+        "max_severity_by_source": {"harper": 4},
     },
     "editors": {
         "helix": {

@@ -37,12 +37,13 @@ Add the flake to your system flake and install the package:
 
 This installs the commands `thommy-check` (checker service) and
 `thommy-lsp-proxy` (for the [Helix integration](helix-integration.md)).
-Tesseract with German and English is included; nothing else is needed for
-text recognition.
+Tesseract with German and English and [Harper](https://github.com/Automattic/harper)
+for English text are included.
 
-## 3. LanguageTool (spelling and grammar)
+## 3. LanguageTool (German spelling and grammar)
 
-NixOS has a module for the LanguageTool server. It runs locally, so your text
+English text is checked by Harper, which needs no server. For German,
+LanguageTool is used. NixOS has a module for the LanguageTool server. It runs locally, so your text
 never leaves your machine:
 
 ```nix
@@ -71,15 +72,15 @@ See [Helix integration](helix-integration.md). With Home Manager, the
 ```bash
 git clone https://github.com/vulpesurbana/Thommy_Helper
 cd Thommy_Helper
-nix develop          # Python, Tesseract (deu+eng), LanguageTool, DejaVu fonts
+nix develop          # Python, Tesseract (deu+eng), Harper, LanguageTool, DejaVu fonts
 python -m pytest
 ```
 
 ## Other distributions
 
 Thommy Helper is plain Python and also runs elsewhere. You need Tesseract
-with German data, Python ≥ 3.11 and optionally Java for LanguageTool, e.g.
-on Debian/Ubuntu:
+with German data, Python ≥ 3.11, optionally `harper-cli` for English
+(`cargo install harper-cli`) and Java for LanguageTool, e.g. on Debian/Ubuntu:
 
 ```bash
 sudo apt install tesseract-ocr tesseract-ocr-deu default-jre

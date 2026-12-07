@@ -42,6 +42,7 @@ class Diagnostic:
     visual_start: int | None = None
     visual_end: int | None = None
     text: str = ""   # the faulty text, if known
+    code: str = ""   # the server's rule code, e.g. Harper's "SpellCheck"
 
 
 def uri_to_path(uri: str) -> str:
@@ -79,6 +80,7 @@ class DiagnosticsStore:
                 severity=d.get("severity", 1),
                 source=str(d.get("source") or server),
                 server=server,
+                code=str(d.get("code") or ""),
             )
             if lines is not None and diag.line < len(lines):
                 text_line = lines[diag.line]

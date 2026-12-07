@@ -151,18 +151,93 @@ class HelixProfile:
         return refined if refined and abs(refined - rough) < 0.15 * rough else rough
 
     @staticmethod
-    def _row_height(ys: list[float]) -> float | None:
-        ys = sorted(set(ys))
-        diffs = [b - a for a, b in zip(ys, ys[1:]) if b - a > 2]
-        if not diffs:
+    def _row_height(numbered_ys: list[float], all_ys: list[float]) -> float | None:
+        """Distance between two screen rows.
+
+        Neighbouring text rows (numbered or not) are one row apart, so their
+        typical distance is the base. Gaps between numbered rows are whole
+        multiples of it (empty lines, wrapped rows, misreads); dividing them
+        out gives a precise estimate.
+        """
+        def gaps(ys):
+            ys = sorted(set(ys))
+            return [b - a for a, b in zip(ys, ys[1:]) if b - a > 2]
+        all_gaps, numbered_gaps = gaps(all_ys), gaps(numbered_ys)
+        if not numbered_gaps:
             return None
-        smallest = min(diffs)
-        # gaps of several rows (empty lines, misreads) are multiples; keep single steps
-        singles = [d / round(d / smallest) for d in diffs]
+        base = statistics.median(all_gaps or numbered_gaps)
+        singles = [d / max(1, round(d / base)) for d in numbered_gaps]
         return statistics.median(singles)
 
-    def _relative_cursor(self, numbers: dict[int, int]) -> int:
-        """Slot of the cursor row: the center of the "V" of relative numbers."""
+    def _gutter_pass(self, image: Image.Image, lines: list[Line], offset: tuple[int, int],
+                     cw: float) -> list[Line]:
+        """Read the gutter again, digits only, and add numbers the first pass missed.
+
+        Tesseract often drops short, isolated text such as single-digit line
+        numbers. The gutter is the strip left of where the text starts, above
+        the status line.
+        """
+        mode_ys = [w.box.y for l in lines for w in l.words if self._is_mode(w.text)]
+        status_y = min(mode_ys) if mode_ys else None
+        text = [l for l in lines if status_y is None or l.box.y + l.box.h / 2 < status_y]
+        if not text:
+            return lines
+        starts = [l.words[0].box.x for l in text if not _NUMBER.match(l.words[0].text)]
+        starts += [l.words[1].box.x for l in text
+                   if _NUMBER.match(l.words[0].text) and len(l.words) > 1]
+        if not starts:
+            return lines
+        # the text starts where at least two rows start (a single misread word
+        # near the gutter must not count); numbers end ``gutter_after_numbers``
+        # cells before that
+        starts.sort()
+        shared = [x for i, x in enumerate(starts)
+                  if any(abs(x - y) < cw / 2 for j, y in enumerate(starts) if j != i)]
+        text_start = shared[0] if shared else starts[0]
+        right = round(text_start - cw * (self.gutter_after_numbers - 0.5)) - offset[0]
+        top = max(0, min(l.box.y for l in text) - offset[1] - 4)
+        bottom = (status_y if status_y is not None
+                  else max(l.box.y + l.box.h for l in text)) - offset[1]
+        if right < cw or bottom <= top:
+            return lines
+        gutter = ocr.recognize_region(image, Box(0, top, right, bottom - top), offset,
+                                      extra_config="-c tessedit_char_whitelist=0123456789")
+        # inside the gutter only digits make sense: anything else the first pass
+        # read there is a misread line number
+        result = []
+        for l in lines:
+            above_status = status_y is None or l.box.y + l.box.h / 2 < status_y
+            words = [w for w in l.words
+                     if not above_status or _NUMBER.match(w.text)
+                     or w.box.x + w.box.w > right + offset[0] + cw / 2]
+            if words:
+                result.append(Line(words))
+        for g in gutter:
+            for word in g.words:
+                if not _NUMBER.match(word.text):
+                    continue
+                center = word.box.y + word.box.h / 2
+                row = next((l for l in result
+                            if abs(l.box.y + l.box.h / 2 - center) < max(l.box.h, word.box.h) / 2), None)
+                if row is None:
+                    result.append(Line([word]))
+                elif not _NUMBER.match(row.words[0].text):
+                    row.words.insert(0, word)
+        return sorted(result, key=lambda l: l.box.y)
+
+    def _relative_cursor(self, numbers: dict[int, int], slots: range,
+                         cursor_line: int | None) -> int:
+        """Slot of the cursor row: the center of the "V" of relative numbers.
+
+        The cursor row shows its absolute line number; if that matches the
+        cursor position in the status line, it decides. Otherwise (e.g. the
+        number was not read) every slot is a candidate and the best "V" wins.
+        """
+        if cursor_line:
+            showing = [k for k, n in numbers.items() if n == cursor_line]
+            if len(showing) == 1 and cursor_line > 1:
+                return showing[0]
+
         def score(c: int) -> float:
             s = 0.0
             for k, n in numbers.items():
@@ -171,7 +246,7 @@ class HelixProfile:
                 d = abs(k - c)
                 s += 1 if n == d else (0.5 if 0 < n < d else 0)  # wrapped rows shrink distances
             return s
-        return max(numbers, key=lambda c: (score(c), numbers[c]))
+        return max(slots, key=lambda c: (score(c), numbers.get(c, 0)))
 
     # --- detection -------------------------------------------------------
 
@@ -185,6 +260,8 @@ class HelixProfile:
             return None
 
         # 1. line numbers in the gutter (right-aligned, so right edges line up)
+        if image is not None:
+            lines = self._gutter_pass(image, lines, offset, cw)
         candidates = [(l, l.words[0]) for l in lines if _NUMBER.match(l.words[0].text)]
         with_code = [w.box.x + w.box.w for l, w in candidates if len(l.words) >= 2]
         if len(with_code) < 2:
@@ -192,7 +269,7 @@ class HelixProfile:
         number_right = statistics.median(with_code)
         numbered = [(l, w) for l, w in candidates
                     if abs(w.box.x + w.box.w - number_right) < cw]
-        b = self._row_height([l.box.y for l, _ in numbered])
+        b = self._row_height([l.box.y for l, _ in numbered], [l.box.y for l in lines])
         if not b:
             return None
         last_number_y = max(l.box.y for l, _ in numbered)
@@ -221,30 +298,55 @@ class HelixProfile:
         content = {slot(l.box.y): l for l in text_rows}
         origin = number_right + cw * self.gutter_after_numbers
 
-        # 2. absolute or relative?
+        # 2. absolute or relative? Try the likelier one first, keep the first
+        #    that gives a consistent picture.
         order = sorted(displayed)
         rising = sum(displayed[k2] > displayed[k1] for k1, k2 in zip(order, order[1:]))
-        mode = self.line_numbers
-        if mode == "auto":
-            mode = "absolute" if rising >= 0.8 * (len(order) - 1) else "relative"
-
-        if mode == "relative":
-            c = self._relative_cursor(displayed)
-            cursor = cursor_line or displayed[c]
-            if not cursor:
-                return None
-            absolute = {k: cursor - n if k < c else cursor + n for k, n in displayed.items()}
-            absolute[c] = cursor
+        if self.line_numbers == "auto":
+            modes = ["absolute", "relative"] if rising >= 0.8 * (len(order) - 1) \
+                else ["relative", "absolute"]
         else:
-            absolute = dict(displayed)
+            modes = [self.line_numbers]
 
-        # 3. a line number for every slot
-        rows = self._build_rows(absolute, content, y_ref, b, origin, cw,
-                                last_slot=slot(status_y) - 1)
-        if not rows:
+        last_slot = slot(status_y) - 1
+        first_slot = min(min(content, default=order[0]), order[0])
+        for mode in modes:
+            absolute = self._numbering(mode, displayed, range(first_slot, last_slot + 1),
+                                       cursor_line)
+            if absolute is None:
+                continue
+            rows = self._build_rows(absolute, content, y_ref, b, origin, cw, last_slot)
+            if rows and self._consistent(rows, cursor_line):
+                break
+        else:
             return None
         text_height = round(statistics.median(l.box.h for l in text_rows)) if text_rows else round(b)
         return EditorView("helix", file, rows, text_height, cw, self.skip_text_check, mode)
+
+    def _numbering(self, mode: str, displayed: dict[int, int], slots: range,
+                   cursor_line: int | None) -> dict[int, int] | None:
+        """Absolute line number per numbered slot."""
+        if mode == "absolute":
+            return dict(displayed)
+        c = self._relative_cursor(displayed, slots, cursor_line)
+        cursor = cursor_line or displayed.get(c)
+        if not cursor:
+            return None
+        absolute = {k: cursor - n if k < c else cursor + n for k, n in displayed.items() if k != c}
+        absolute[c] = cursor
+        return absolute
+
+    @staticmethod
+    def _consistent(rows: list[Row], cursor_line: int | None) -> bool:
+        """Line numbers start at 1, never go backwards, and Helix always keeps the
+        cursor line visible."""
+        lines = [r.line for r in rows]
+        if min(lines) < 1 or any(b < a for a, b in zip(lines, lines[1:])):
+            return False
+        starts = [r.line for r in rows if r.part == 0]
+        if len(set(starts)) != len(starts):
+            return False  # two rows can't both start the same line
+        return cursor_line is None or min(lines) <= cursor_line <= max(lines)
 
     def _build_rows(self, absolute: dict[int, int], content: dict[int, Line], y_ref: float,
                     b: float, origin: float, cw: float, last_slot: int) -> list[Row]:

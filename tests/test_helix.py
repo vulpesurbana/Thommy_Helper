@@ -249,3 +249,19 @@ def test_soft_wrap_and_numbering_across_font_sizes(size, relative, cursor):
     col = WRAP_CODE[1].index("valus")
     assert_at(profile.locate(view, diag(20, col, col + 5)), screen, 21, col, 5)
     assert_at(profile.locate(view, diag(22, 4, 10)), screen, 23, 4, 6)
+
+
+START_CODE = ["import math", "", "def average(values):", "    total = sum(values)",
+              "    return total / len(valus)", "", "print(average([1, 2, 3]))"]
+
+
+@pytest.mark.parametrize("size", [11, 16, 24])
+@pytest.mark.parametrize("relative,cursor", [(False, 1), (True, 1), (True, 4)])
+def test_single_digit_line_numbers_at_the_start_of_a_file(size, relative, cursor):
+    """Tesseract tends to drop single digits; the gutter is read a second time."""
+    screen = helix_screenshot(size, code=START_CODE, first=1, cursor=cursor, relative=relative)
+    profile, view = detect(screen)
+    assert view is not None and view.first_line == 1
+    col = START_CODE[4].index("valus")
+    assert_at(profile.locate(view, diag(4, col, col + 5)), screen, 5, col, 5)
+    assert_at(profile.locate(view, diag(0, 0, 6)), screen, 1, 0, 6)

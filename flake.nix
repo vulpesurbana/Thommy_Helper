@@ -33,6 +33,9 @@
           build-system = [ pkgs.python3Packages.setuptools ];
           dependencies = pythonDepsFor pkgs pkgs.python3Packages;
 
+          # harper-cli for English text, found on PATH at runtime
+          makeWrapperArgs = [ "--prefix" "PATH" ":" (pkgs.lib.makeBinPath [ pkgs.harper ]) ];
+
           nativeCheckInputs = [ pkgs.python3Packages.pytestCheckHook ];
           preCheck = ''
             export THOMMY_FONT_DIR=${fontDirFor pkgs}
@@ -54,11 +57,12 @@
             (pkgs.python3.withPackages (ps: pythonDepsFor pkgs ps ++ [ ps.pytest ]))
             (tesseractFor pkgs)
             pkgs.languagetool # provides languagetool-http-server
+            pkgs.harper # provides harper-cli and harper-ls
           ];
           THOMMY_FONT_DIR = fontDirFor pkgs;
           shellHook = ''
             export PYTHONPATH="$PWD''${PYTHONPATH:+:$PYTHONPATH}"
-            echo "Thommy Helper dev shell: python -m pytest, languagetool-http-server --port 8081"
+            echo "Thommy Helper dev shell: python -m pytest, harper-cli, languagetool-http-server --port 8081"
           '';
         };
       });

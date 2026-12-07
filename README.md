@@ -10,8 +10,8 @@ A desktop overlay for NixOS (GNOME) that helps you check code and text.
 Whenever Thommy Helper finds a mistake, a little comic raccoon, sea lion or
 otter pops up right next to it and explains in a speech bubble what's wrong.
 
-> **Status:** early development. The checker service (text recognition, LanguageTool,
-> Helix integration) works; the overlay has not been built yet.
+> **Status:** early development. The checker service (text recognition, Harper,
+> LanguageTool, Helix integration) works; the overlay has not been built yet.
 
 ## What it looks like
 
@@ -33,7 +33,8 @@ otter pops up right next to it and explains in a speech bubble what's wrong.
 
 - **Works in any application:** Thommy Helper reads the screen using text
   recognition (OCR), so it needs no integration with individual programs.
-- **Spelling and grammar** via LanguageTool, running locally on your machine
+- **Spelling and grammar**, all local: English via [Harper](https://github.com/Automattic/harper)
+  (fast, no server), German via LanguageTool. The language is detected per line.
 - **Code errors in [Helix](docs/helix-integration.md):** diagnostics from the
   language servers Helix already uses, placed exactly on the faulty code.
   Works with Helix's default setup; other editors can be added as profiles.
@@ -77,7 +78,8 @@ and the [Helix integration](docs/helix-integration.md) for code errors.
 
 - [x] Comic animals as SVG
 - [x] Checker service: text recognition with word positions + LanguageTool
-- [x] LSP proxy + Helix profile for code errors
+- [x] LSP proxy + Helix profile for code errors (incl. relative numbers, soft wrap, tabs)
+- [x] Harper for English text and comments, language detection
 - [ ] Overlay as a GNOME Shell extension: an animal appears on a keyboard shortcut
 - [ ] Screenshot of the active window → animals at real error positions
 - [ ] Animation: animal strikes through the wrong word, speech bubble with correction

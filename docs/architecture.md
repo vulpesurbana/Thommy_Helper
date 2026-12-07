@@ -16,8 +16,10 @@
               │ no editor          │ diagnostics store
               ▼                     │
   ┌───────────────────────┐   ┌─────┴────────────────┐
-  │ LanguageTool          │   │ LSP proxy            │◄── Helix ↔ language server
-  └───────────┬───────────┘   └──────────────────────┘
+  │ Language router       │   │ LSP proxy            │◄── Helix ↔ language server
+  │ en → Harper           │   └──────────────────────┘     (incl. harper-ls)
+  │ de → LanguageTool     │
+  └───────────┬───────────┘
               ▼
   Errors with screen position + animal
               │
@@ -32,7 +34,8 @@
 | Building block | File | Status |
 |---|---|---|
 | Text recognition | `thommy/ocr.py` | done |
-| Text checking | `thommy/checkers.py` | done (LanguageTool) |
+| Text checking | `thommy/checkers.py` | done (Harper, LanguageTool, router) |
+| Language detection | `thommy/language.py` | done (German/English) |
 | Checker service | `thommy/service.py` | done |
 | Configuration | `thommy/config.py` | done |
 | LSP proxy | `thommy/lsp_proxy.py` | done |
@@ -48,7 +51,11 @@
 - **OCR instead of accessibility APIs:** works in every application, including
   the terminal. Terminal text (fixed width, high contrast) is recognized
   particularly reliably by Tesseract.
-- **Local checking:** LanguageTool runs as a local server; nothing goes to the internet.
+- **Local checking:** nothing goes to the internet.
+- **Reuse Harper:** [Harper](https://github.com/Automattic/harper) (Apache-2.0) checks
+  English in milliseconds without a server, and `harper-ls` covers comments in code.
+  It only supports English, so German text still goes to LanguageTool; a small
+  language detection routes each line.
 - **Code errors via an LSP proxy:** Helix receives diagnostics from language servers.
   A proxy between Helix and the language server reads these messages along the way,
   without changing Helix. The language server says **what** is wrong, and OCR finds
