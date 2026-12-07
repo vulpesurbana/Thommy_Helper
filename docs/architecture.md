@@ -31,7 +31,7 @@
 | Text checking | `thommy/checkers.py` | done (LanguageTool) |
 | Checker service | `thommy/service.py` | done |
 | Animals | `assets/animals/` | done |
-| Overlay | – | open |
+| Overlay (GNOME Shell extension) | – | open |
 | LSP proxy for Helix | – | open |
 
 ## Decisions
@@ -46,10 +46,16 @@
   without changing Helix. The language server says **what** is wrong, and OCR finds
   **where** it is on screen.
 
+- **Target platform: Ubuntu 26.04 LTS with GNOME 50.** GNOME 50 is Wayland-only;
+  there is no X11 session any more. Under Wayland, regular applications can neither
+  draw a freely positioned overlay nor take screenshots without asking.
+- **Overlay as a GNOME Shell extension:** the extension runs inside GNOME Shell, so it
+  may draw on top of all windows and take screenshots. It handles the overlay,
+  animations and the keyboard shortcut, and talks to the Python checker service
+  (OCR + checking).
+- **Animal mapping:** otter = spelling, sea lion = grammar and style, raccoon = code.
+
 ## Open questions
 
-- **Wayland or X11?** Under GNOME/Wayland, regular applications can't draw a freely
-  positioned overlay. Possible solution: a GNOME Shell extension for the overlay and
-  screenshots that talks to the Python checker service. Under X11, a regular
-  PySide6 window would work.
-- **Final mapping** of error types to animals
+- How the extension and the Python service communicate (e.g. D-Bus or a local socket)
+- Other desktops (KDE Plasma etc.) are not a target for now

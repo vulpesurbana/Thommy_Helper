@@ -1,6 +1,6 @@
 # Installation
 
-Thommy Helper targets **Ubuntu Linux**.
+Thommy Helper targets **Ubuntu 26.04 LTS** with the default GNOME desktop.
 
 ## 1. Text recognition (Tesseract)
 
@@ -53,7 +53,7 @@ python -m thommy.service screenshot.png
 
 ## A note on Wayland
 
-Ubuntu uses GNOME on Wayland by default. There, regular applications may
+Ubuntu 26.04 runs GNOME 50, which is Wayland-only. There, regular applications may
 neither draw freely positioned overlays nor take screenshots without asking.
-How the overlay will work under Wayland is still open
-(see [Architecture](architecture.md#open-questions)).
+That's why the overlay will be a GNOME Shell extension (not built yet, see
+[Architecture](architecture.md#decisions)).

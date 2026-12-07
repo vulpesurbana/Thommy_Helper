@@ -45,7 +45,7 @@ Every code change is reflected in the README and the relevant files under
 
 1. ~~Comic animals as SVG~~
 2. ~~Checker service: OCR with word positions + LanguageTool~~
-3. Overlay in which an animal appears on a keyboard shortcut
+3. Overlay as a GNOME Shell extension: an animal appears on a keyboard shortcut
 4. Screenshot of the active window → animals at real error positions
 5. LSP proxy for code errors from Helix
 6. Animation: animal strikes through the wrong word, speech bubble with correction

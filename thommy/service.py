@@ -17,7 +17,7 @@ from PIL import Image
 from . import ocr
 from .checkers import Checker, LanguageToolChecker
 
-# Provisional mapping error kind → animal (not final yet)
+# Mapping error kind → animal
 ANIMALS = {
     "spelling": "otter",
     "grammar": "sea_lion",

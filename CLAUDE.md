@@ -16,12 +16,14 @@ international bleiben); mit dem Nutzer weiterhin Deutsch sprechen.
 - Texterfassung per OCR (Tesseract), nicht über Bedienungshilfen-Schnittstellen
 - Editor des Nutzers: Helix → Code-Fehler über einen LSP-Proxy abgreifen
 - Bei Fehlern erscheint ein Comic-Waschbär, -Seelöwe oder -Otter neben der Fehlerstelle
+- Zielsystem ist Ubuntu 26.04 LTS → GNOME 50, nur Wayland (keine X11-Sitzung mehr)
+- Overlay wird daher eine GNOME-Shell-Erweiterung (GJS, ES-Module), die mit dem
+  Python-Prüf-Dienst kommuniziert
+- Tier-Zuordnung: Otter = Rechtschreibung, Seelöwe = Grammatik/Stil, Waschbär = Code
 
-## Noch offen
+## Annahmen (noch vom Nutzer zu bestätigen)
 
-- Wayland oder X11, welche Ubuntu-Version / welcher Desktop
-- Davon abhängig: Overlay als GNOME-Shell-Erweiterung oder als eigenes Fenster (PySide6)
-- Welches Tier bei welcher Fehlerart
+- Desktop ist der Ubuntu-Standard GNOME (nicht KDE o. Ä.)
 
 Code, Bezeichner und Kommentare sind auf Englisch.
 

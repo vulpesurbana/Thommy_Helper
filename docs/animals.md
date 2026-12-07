@@ -1,7 +1,6 @@
 # The animals
 
-Each animal stands for one type of error. The mapping is provisional and lives
-in one place in the code: `ANIMALS` in `thommy/service.py`.
+Each animal stands for one type of error. The mapping lives in one place in the code: `ANIMALS` in `thommy/service.py`.
 
 ## Otter – spelling
 

@@ -6,7 +6,7 @@
   <img src="assets/animals/otter.svg" width="64" alt="Otter">
 </p>
 
-A desktop overlay for Ubuntu Linux that helps you check code and text.
+A desktop overlay for Ubuntu Linux (26.04 LTS, GNOME) that helps you check code and text.
 Whenever Thommy Helper finds a mistake, a little comic raccoon, sea lion or
 otter pops up right next to it and explains in a speech bubble what's wrong.
 
@@ -45,8 +45,6 @@ otter pops up right next to it and explains in a speech bubble what's wrong.
 | Sea lion | Grammar and style |
 | Raccoon | Code |
 
-*(This mapping is provisional.)*
-
 ## Quick start
 
 ```bash
@@ -76,7 +74,7 @@ See the [installation guide](docs/installation.md) for setting up LanguageTool.
 
 - [x] Comic animals as SVG
 - [x] Checker service: text recognition with word positions + LanguageTool
-- [ ] Overlay in which an animal appears on a keyboard shortcut
+- [ ] Overlay as a GNOME Shell extension: an animal appears on a keyboard shortcut
 - [ ] Screenshot of the active window → animals at real error positions
 - [ ] LSP proxy for code errors from Helix
 - [ ] Animation: animal strikes through the wrong word, speech bubble with correction
