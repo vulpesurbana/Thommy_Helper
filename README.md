@@ -24,7 +24,7 @@ was nicht stimmt.
 | OCR | Tesseract (Deutsch + Englisch) |
 | Textprüfung | LanguageTool (lokaler Server) |
 | Codeprüfung | LSP-Proxy zwischen Helix und den Language Servern |
-| Tiere | eigene Comic-SVGs mit kleiner Hüpf-Animation |
+| Tiere | Comic-SVGs in `assets/tiere/` (Waschbär, Seelöwe, Otter), mit Hüpf-Animation |
 
 ### Code-Fehler aus Helix
 

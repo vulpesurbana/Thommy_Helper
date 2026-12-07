@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<title>IT Otter Icon</title>
+<g stroke="#253044" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+ <path fill="#a96e49" d="M28 34Q18 14 40 17L55 31Q64 27 73 31L89 17Q110 14 100 35 112 52 109 76 104 108 64 116 24 108 19 76 16 52 28 34Z"/>
+ <path fill="#e9d2b7" d="M34 52Q45 40 59 51L64 61 69 51Q83 40 94 52L91 79Q81 96 64 96 47 96 37 79Z"/>
+ <ellipse fill="#253044" cx="48" cy="57" rx="4" ry="6"/><ellipse fill="#253044" cx="80" cy="57" rx="4" ry="6"/>
+ <path fill="#342b2b" d="M56 72Q64 66 72 72L64 79Z"/><path fill="none" d="M64 79Q55 87 48 80M64 79Q73 87 80 80"/>
+ <path fill="#a96e49" d="M31 95Q44 87 55 96L64 105 73 96Q84 87 97 95L91 115H37Z"/>
+ <path fill="#f3f5f8" d="M52 101H76L72 109H56Z"/>
+ <path fill="#54d6ff" d="M55 103h18v3H55z" stroke="none"/>
+ <path fill="#a96e49" d="M43 91Q52 83 64 91 76 83 85 91L79 99H49Z"/>
+ <path fill="#253044" d="M52 91h24v7H52z"/><path fill="#54d6ff" d="M58 93h12v3H58z" stroke="none"/>
+</g></svg>
