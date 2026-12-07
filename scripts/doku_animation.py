@@ -1,4 +1,4 @@
-"""Erzeugt die animierten GIFs für die Doku (docs/bilder/).
+"""Erzeugt die animierten GIFs für die Doku (docs/images/).
 
 Zeigt den geplanten Ablauf: Tier hüpft neben das falsche Wort,
 streicht es durch und zeigt die Korrektur in einer Sprechblase.
@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 WURZEL = Path(__file__).resolve().parent.parent
 TIERE = WURZEL / "assets" / "tiere"
-ZIEL = WURZEL / "docs" / "bilder"
+ZIEL = WURZEL / "docs" / "images"
 FONTS = Path("/usr/share/fonts/truetype/dejavu")
 
 FPS = 25
