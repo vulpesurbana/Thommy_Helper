@@ -11,9 +11,12 @@ Die Zuordnung ist vorläufig und steht an einer Stelle im Code:
 
 ## Format
 
-- SVG, 128 × 128 px
+- SVG mit eingebettetem PNG (transparenter Hintergrund), Anzeigegröße 256 × 256 px
+- Originalauflösung ca. 770–810 × 730–760 px, also auch vergrößert scharf
 - Comicstil mit dicken dunklen Umrissen, damit die Tiere auf hellen und
   dunklen Hintergründen gut zu sehen sind
+- IT-Look: Waschbär mit Laptop und `</>`-Hoodie, Seelöwe mit Cloud-Halsband,
+  Otter mit Schraubenschlüssel und Terminal-Weste
 
 ## Geplant
 
