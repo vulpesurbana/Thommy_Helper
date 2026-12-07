@@ -44,13 +44,19 @@ DEFAULTS: dict = {
             "enabled": True,
             # mode names shown at the start of Helix's status line
             "mode_names": ["NOR", "INS", "SEL"],
-            # Helix default: absolute line numbers ("relative" not supported yet)
-            "line_numbers": "absolute",
+            # "auto" detects absolute or relative line numbers
+            # ("absolute" is Helix's default; "relative" = editor.line-number = "relative")
+            "line_numbers": "auto",
             # columns between the line number and the text
             # (default gutters: line-numbers, spacer, diff → 2)
             "gutter_after_numbers": 2,
             # skip LanguageTool for windows showing Helix (code would be flagged)
             "skip_text_check": True,
+            # columns a tab takes on screen (Helix default for most languages: 4)
+            "tab_width": 4,
+            # columns of the soft-wrap indicator at the start of wrapped rows
+            # (Helix default editor.soft-wrap.wrap-indicator = "↪ " → 2)
+            "wrap_indicator_width": 2,
         },
     },
 }

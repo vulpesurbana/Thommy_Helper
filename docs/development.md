@@ -16,6 +16,7 @@ thommy_helper/
 │   ├── config.py          configuration with defaults
 │   ├── lsp_proxy.py       LSP proxy (thommy-lsp-proxy)
 │   ├── diagnostics.py     store for language server diagnostics
+│   ├── textcols.py        LSP positions → visible terminal columns
 │   └── editors/
 │       ├── __init__.py    editor profile interface
 │       └── helix.py       Helix profile
@@ -35,7 +36,8 @@ python -m pytest
 The tests need Tesseract with German language data and the DejaVu fonts
 (`fonts-dejavu-core`), but no LanguageTool server, language server or Helix:
 they use a stand-in checker, a fake language server and rendered Helix-like
-screenshots at font sizes from 11 to 28 px.
+screenshots at font sizes from 11 to 28 px, with absolute and relative line
+numbers, soft wrap and tabs.
 
 ## Adding an editor
 

@@ -37,6 +37,7 @@
 | Configuration | `thommy/config.py` | done |
 | LSP proxy | `thommy/lsp_proxy.py` | done |
 | Diagnostics store | `thommy/diagnostics.py` | done |
+| Visible columns | `thommy/textcols.py` | done |
 | Editor profiles | `thommy/editors/` | done (Helix) |
 | Animals | `assets/animals/` | done |
 | Overlay (GNOME Shell extension) | – | open |
@@ -71,5 +72,4 @@
 ## Open questions
 
 - How the extension and the Python service communicate (e.g. D-Bus or a local socket)
-- Relative line numbers and soft wrap in Helix
 - Other desktops (KDE Plasma etc.) are not a target for now

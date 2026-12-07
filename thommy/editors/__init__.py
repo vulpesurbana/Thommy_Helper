@@ -8,7 +8,7 @@ writing a class with the same two methods and registering it in
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Protocol
 
 from PIL import Image
@@ -18,21 +18,37 @@ from ..ocr import Box, Line
 
 
 @dataclass
+class Row:
+    """One screen row of the editor's text area."""
+    y: float
+    line: int              # 1-based line number in the document
+    part: int = 0          # 0 = first row of the line, 1+ = soft-wrap continuation
+    start_col: int = 0     # visible column of the line at which this row starts
+    content_x: float = 0   # x where this row's text starts
+    cols: int | None = None  # visible columns shown on this row (None = unknown)
+
+
+@dataclass
 class EditorView:
     """What a profile found on screen."""
     editor: str
-    file: str              # file name/path as shown by the editor
-    first_line: int        # first visible line number (1-based)
-    last_line: int         # last visible line number
-    row_y0: float          # y of line number 0 (linear fit: y = row_y0 + n * row_height)
-    row_height: float
-    text_height: int
-    text_origin_x: float   # x where column 0 starts
-    char_width: float
+    file: str                          # file name/path as shown by the editor
+    rows: list[Row] = field(default_factory=list)
+    text_height: int = 0
+    char_width: float = 0
     skip_text_check: bool = True
+    line_numbers: str = "absolute"     # how the gutter was read
 
-    def row_y(self, line_no: int) -> float:
-        return self.row_y0 + line_no * self.row_height
+    @property
+    def first_line(self) -> int:
+        return min(r.line for r in self.rows)
+
+    @property
+    def last_line(self) -> int:
+        return max(r.line for r in self.rows)
+
+    def rows_of(self, line: int) -> list[Row]:
+        return sorted((r for r in self.rows if r.line == line), key=lambda r: r.part)
 
 
 class EditorProfile(Protocol):

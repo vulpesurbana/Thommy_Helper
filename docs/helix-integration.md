@@ -23,12 +23,17 @@ can be adjusted in the [configuration](configuration.md).
 1. **LSP proxy:** Helix starts `thommy-lsp-proxy` instead of the language server.
    The proxy starts the real server and passes every byte through unchanged.
    On the way back it copies all diagnostics into a small store.
-2. **Recognizing Helix:** the Helix profile looks for absolute line numbers in
-   the gutter and the status line with the mode (`NOR`, `INS`, `SEL`) and the
-   file name.
-3. **Placing diagnostics:** the line numbers give the row of each line (fitted
-   to a straight line, so misread numbers and empty lines don't matter). The
-   terminal font has fixed width, so the column becomes an x position.
+   It also keeps a copy of every open document, so it can convert the
+   server's columns into **visible terminal columns** (tabs expanded, wide
+   characters such as CJK or emoji counted twice, any position encoding).
+2. **Recognizing Helix:** the Helix profile looks for line numbers in the
+   gutter and the status line with the mode (`NOR`, `INS`, `SEL`), the file
+   name and the cursor position.
+3. **Placing diagnostics:** the profile builds a model of the text area with one
+   entry per screen row: which document line it shows and, for soft-wrapped
+   lines, which part. Rows are evenly spaced, so misread numbers and empty
+   lines don't matter. The terminal font has fixed width, so a visible column
+   becomes an x position.
 4. **No text check for code:** when Helix is recognized, LanguageTool is skipped;
    otherwise every variable name would be flagged as a typo.
 
@@ -80,23 +85,49 @@ language-servers = ["rust-analyzer", "typos"]
 Note that `language-servers` replaces Helix's default list for that language,
 so list all servers you want.
 
-## Requirements and defaults
+## Supported Helix settings
 
 | Helix setting | Default | Supported |
 |---|---|---|
-| `editor.line-number` | `absolute` | `absolute` only (relative: planned) |
+| `editor.line-number` | `absolute` | `absolute` and `relative`, detected automatically |
+| `editor.soft-wrap` | off | on and off; wrapped rows are recognized |
+| `editor.soft-wrap.wrap-indicator` | `↪ ` | other widths via `wrap_indicator_width` |
 | `editor.gutters` | diagnostics, spacer, line-numbers, spacer, diff | other layouts via `gutter_after_numbers` |
-| status line | mode, then file name | other mode names via `mode_names` |
+| tabs | `tab-width` of the language (usually 4) | via `tab_width` |
+| status line | mode, file name, …, cursor position | other mode names via `mode_names` |
 
 Helix also shows diagnostics itself. Both can be used at the same time.
 
+### Relative line numbers
+
+With `line-number = "relative"`, Helix shows the distance to the cursor line
+instead of the line number. The profile recognizes the "V" shape of these
+numbers, finds the cursor row and takes the absolute cursor line from the
+position in the status line (e.g. `13:5`).
+
+### Soft wrap
+
+Wrapped rows have no line number. The profile counts how many document lines
+fit between two numbered rows; rows left over are continuations of the line
+above. Their text starts after the wrap indicator.
+
+### Tabs and wide characters
+
+Language servers count a tab as one character, the terminal shows it as up to
+`tab_width` columns; CJK characters and most emoji take two columns. The proxy
+converts every diagnostic using the document text, so the animal lands on the
+right spot.
+
 ## Limitations
 
-- Relative line numbers are not supported yet.
-- Soft wrap (`editor.soft-wrap`) shifts wrapped lines; diagnostics after a
-  wrapped line may be placed one row off.
-- Tabs and wide characters (e.g. emoji, CJK) in front of an error shift the column.
-- Split views: the file name is taken from the status line of the lowest split.
+- Soft wrap: the column where a wrapped row starts is derived from the
+  recognized text of the rows above. Very long words that Helix breaks in the
+  middle can shift a diagnostic on a continuation row by one column.
+- If the screenshot starts in the middle of a wrapped line (top of the window),
+  its first rows are assumed to be unwrapped.
+- Split views: the file name is taken from the lowest status line.
+- Tested with rendered screenshots at terminal font sizes from 11 to 28 px,
+  not yet with every terminal and theme.
 
 ## Adding other editors
 

@@ -32,9 +32,11 @@ max_severity = 2
 [editors.helix]
 enabled = true
 mode_names = ["NOR", "INS", "SEL"]   # first item(s) of the status line
-line_numbers = "absolute"            # "relative" is not supported yet
+line_numbers = "auto"                # "auto", "absolute" or "relative"
 gutter_after_numbers = 2             # columns between line number and text
 skip_text_check = true               # don't run LanguageTool on Helix windows
+tab_width = 4                        # columns a tab takes on screen
+wrap_indicator_width = 2             # columns of the soft-wrap indicator ("↪ ")
 ```
 
 ## Examples
@@ -51,6 +53,13 @@ Your own Helix gutter without the diff column (`gutters = ["diagnostics", "line-
 ```toml
 [editors.helix]
 gutter_after_numbers = 1
+```
+
+Tabs 8 columns wide:
+
+```toml
+[editors.helix]
+tab_width = 8
 ```
 
 A linter whose messages should be shown by the sea lion:

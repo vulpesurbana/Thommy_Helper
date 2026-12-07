@@ -16,6 +16,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
+from . import textcols
+
 
 def default_dir() -> Path:
     if override := os.environ.get("THOMMY_DIAGNOSTICS_DIR"):
@@ -35,6 +37,11 @@ class Diagnostic:
     severity: int    # 1 error, 2 warning, 3 info, 4 hint
     source: str      # e.g. "rust-analyzer", "typos", "Harper"
     server: str      # name of the language server command
+    # visible terminal columns (tabs expanded, wide characters counted twice);
+    # None if the proxy didn't know the document text
+    visual_start: int | None = None
+    visual_end: int | None = None
+    text: str = ""   # the faulty text, if known
 
 
 def uri_to_path(uri: str) -> str:
@@ -50,15 +57,21 @@ class DiagnosticsStore:
         key = hashlib.sha1(f"{server}\0{uri}".encode()).hexdigest()[:16]
         return self.directory / f"{key}.json"
 
-    def publish(self, server: str, params: dict) -> None:
-        """Store a ``textDocument/publishDiagnostics`` notification."""
+    def publish(self, server: str, params: dict, document: str | None = None,
+                encoding: str = "utf-16", tab_width: int = 4) -> None:
+        """Store a ``textDocument/publishDiagnostics`` notification.
+
+        With the ``document`` text, columns are converted to visible terminal
+        columns (see ``textcols``), and the faulty text is stored too.
+        """
         uri = params.get("uri", "")
         path = uri_to_path(uri)
+        lines = document.split("\n") if document is not None else None
         items = []
         for d in params.get("diagnostics", []):
             r = d.get("range", {})
             s, e = r.get("start", {}), r.get("end", {})
-            items.append(Diagnostic(
+            diag = Diagnostic(
                 path=path,
                 line=s.get("line", 0), start_col=s.get("character", 0),
                 end_line=e.get("line", 0), end_col=e.get("character", 0),
@@ -66,7 +79,16 @@ class DiagnosticsStore:
                 severity=d.get("severity", 1),
                 source=str(d.get("source") or server),
                 server=server,
-            ).__dict__)
+            )
+            if lines is not None and diag.line < len(lines):
+                text_line = lines[diag.line]
+                i1 = textcols.index_from_position(text_line, diag.start_col, encoding)
+                i2 = (textcols.index_from_position(text_line, diag.end_col, encoding)
+                      if diag.end_line == diag.line else len(text_line))
+                diag.visual_start = textcols.visual_column(text_line, i1, tab_width)
+                diag.visual_end = textcols.visual_column(text_line, i2, tab_width)
+                diag.text = text_line[i1:i2]
+            items.append(diag.__dict__)
         self.directory.mkdir(parents=True, exist_ok=True)
         target = self._file(server, uri)
         tmp = target.with_suffix(".tmp")
