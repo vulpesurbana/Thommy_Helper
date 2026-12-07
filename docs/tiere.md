@@ -35,9 +35,9 @@ Wenn ein Fehler gefunden wird, läuft diese Animation ab:
 1. **Auftauchen:** Das Tier hüpft links neben dem falschen Wort ins Bild.
 2. **Durchstreichen:** Das Tier rutscht über das Wort nach rechts. Hinter ihm
    entsteht ein roter, leicht handgezeichnet wirkender Strich durch das Wort.
-3. **Erklären:** Eine Sprechblase mit Fehlererklärung und Korrekturvorschlag erscheint.
-4. **Platz machen:** Nach dem Durchstreichen hüpft das Tier ans Zeilenende,
+3. **Platz machen:** Nach dem Durchstreichen hüpft das Tier ans Zeilenende,
    damit es keinen Text verdeckt.
+4. **Erklären:** Eine Sprechblase mit Fehlererklärung und Korrekturvorschlag erscheint.
 5. **Bleiben:** Der Strich bleibt sichtbar, bis der Text korrigiert ist
    (nächster Scan findet den Fehler nicht mehr). Das Tier verschwindet nach
    ein paar Sekunden wieder.
