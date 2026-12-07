@@ -38,4 +38,5 @@ Jede Änderung am Code wird in der README und den passenden Dateien unter
 3. Overlay, in dem ein Tier per Tastenkürzel erscheint
 4. Screenshot des aktiven Fensters → Tiere an echten Fehlerstellen
 5. LSP-Proxy für Code-Fehler aus Helix
-6. Feinschliff: Animationen, Sprechblasen, Dauer-Modus
+6. Animation: Tier streicht das falsche Wort durch, Sprechblase mit Korrektur
+7. Feinschliff: Dauer-Modus, Einstellungen

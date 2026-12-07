@@ -20,7 +20,9 @@ was nicht stimmt.
   Texterkennung (OCR) und braucht deshalb keine Anbindung an einzelne Programme.
 - **Rechtschreibung und Grammatik** über LanguageTool, lokal auf dem eigenen Rechner
 - **Code-Fehler** aus dem Editor Helix über dessen Language Server (geplant)
-- **Comic-Tiere an der Fehlerstelle**, jedes Tier steht für eine Fehlerart:
+- **Comic-Tiere an der Fehlerstelle:** Das Tier hüpft neben das falsche Wort,
+  streicht es durch und zeigt die Korrektur in einer Sprechblase.
+  Jedes Tier steht für eine Fehlerart:
 
 | Tier | Fehlerart |
 |---|---|
@@ -62,4 +64,5 @@ Wie du LanguageTool einrichtest, steht in der [Installationsanleitung](docs/inst
 - [ ] Overlay, in dem ein Tier per Tastenkürzel erscheint
 - [ ] Screenshot des aktiven Fensters → Tiere an echten Fehlerstellen
 - [ ] LSP-Proxy für Code-Fehler aus Helix
-- [ ] Feinschliff: Animationen, Sprechblasen, Dauer-Modus
+- [ ] Animation: Tier streicht das falsche Wort durch, Sprechblase mit Korrektur
+- [ ] Feinschliff: Dauer-Modus, Einstellungen

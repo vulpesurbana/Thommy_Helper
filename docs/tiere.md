@@ -18,7 +18,21 @@ Die Zuordnung ist vorläufig und steht an einer Stelle im Code:
 - IT-Look: Waschbär mit Laptop und `</>`-Hoodie, Seelöwe mit Cloud-Halsband,
   Otter mit Schraubenschlüssel und Terminal-Weste
 
-## Geplant
+## Animation: Wort durchstreichen (geplant)
 
-- Hüpf-Animation beim Auftauchen
-- Sprechblase mit Fehlererklärung und Korrekturvorschlägen
+Wenn ein Fehler gefunden wird, läuft diese Animation ab:
+
+1. **Auftauchen:** Das Tier hüpft links neben dem falschen Wort ins Bild.
+2. **Durchstreichen:** Das Tier rutscht über das Wort nach rechts. Hinter ihm
+   entsteht ein roter, leicht handgezeichnet wirkender Strich durch das Wort.
+3. **Erklären:** Am Ende ein kleiner Hüpfer, dann erscheint eine Sprechblase
+   mit Fehlererklärung und Korrekturvorschlag.
+4. **Bleiben:** Der Strich bleibt sichtbar, bis der Text korrigiert ist
+   (nächster Scan findet den Fehler nicht mehr). Das Tier verschwindet nach
+   ein paar Sekunden wieder.
+
+Der Strich ist rein optisch im Overlay; der Text im Programm selbst wird nicht verändert.
+
+Da jedes Tier ein einzelnes Bild ist, bewegt sich immer das ganze Tier
+(hüpfen, rutschen, neigen, stauchen). Für echte Greifbewegungen bräuchte es
+weitere Posen oder den Arm als eigene Ebene.
