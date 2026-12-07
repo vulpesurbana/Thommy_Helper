@@ -1,1 +1,1 @@
-"""Thommy Helper – Comic-Tiere zeigen Fehler auf dem Bildschirm."""
+"""Thommy Helper – comic animals point out mistakes on your screen."""

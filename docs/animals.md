@@ -1,37 +1,36 @@
 # The animals
 
 Each animal stands for one type of error. The mapping is provisional and lives
-in one place in the code: `TIERE` in `thommy/pruefdienst.py`.
+in one place in the code: `ANIMALS` in `thommy/service.py`.
 
 ## Otter – spelling
 
-<img src="../assets/tiere/otter.svg" width="96" alt="Otter">
+<img src="../assets/animals/otter.svg" width="96" alt="Otter">
 
-File: `assets/tiere/otter.svg`. The otter takes care of typos,
+File: `assets/animals/otter.svg`. The otter takes care of typos,
 capitalization and compound words.
 
 ![Otter strikes through a typo](images/animation_otter.gif)
 
 ## Sea lion – grammar and style
 
-<img src="../assets/tiere/seeloewe.svg" width="96" alt="Sea lion">
+<img src="../assets/animals/sea_lion.svg" width="96" alt="Sea lion">
 
-File: `assets/tiere/seeloewe.svg`. The sea lion reports grammar and
+File: `assets/animals/sea_lion.svg`. The sea lion reports grammar and
 punctuation mistakes as well as style hints.
 
-![Sea lion strikes through a grammar mistake](images/animation_seeloewe.gif)
+![Sea lion strikes through a grammar mistake](images/animation_sea_lion.gif)
 
 ## Raccoon – code
 
-<img src="../assets/tiere/waschbaer.svg" width="96" alt="Raccoon">
+<img src="../assets/animals/raccoon.svg" width="96" alt="Raccoon">
 
-File: `assets/tiere/waschbaer.svg`. The raccoon shows errors from language
+File: `assets/animals/raccoon.svg`. The raccoon shows errors from language
 servers, e.g. in the Helix editor.
 
-![Raccoon strikes through a code error in Helix](images/animation_waschbaer.gif)
+![Raccoon strikes through a code error in Helix](images/animation_raccoon.gif)
 
-*(The animations are previews, generated with `python scripts/doku_animation.py`.
-The examples are German, since German and English are both supported.)*
+*(The animations are previews, generated with `python scripts/doc_animation.py`.)*
 
 ## Format
 

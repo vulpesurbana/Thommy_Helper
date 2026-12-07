@@ -1,9 +1,9 @@
 # Thommy Helper
 
 <p>
-  <img src="assets/tiere/waschbaer.svg" width="64" alt="Raccoon">
-  <img src="assets/tiere/seeloewe.svg" width="64" alt="Sea lion">
-  <img src="assets/tiere/otter.svg" width="64" alt="Otter">
+  <img src="assets/animals/raccoon.svg" width="64" alt="Raccoon">
+  <img src="assets/animals/sea_lion.svg" width="64" alt="Sea lion">
+  <img src="assets/animals/otter.svg" width="64" alt="Otter">
 </p>
 
 A desktop overlay for Ubuntu Linux that helps you check code and text.
@@ -21,13 +21,13 @@ otter pops up right next to it and explains in a speech bubble what's wrong.
 
 **Sea lion – grammar and style**
 
-<img src="docs/images/animation_seeloewe.gif" width="560" alt="Sea lion strikes through a grammar mistake">
+<img src="docs/images/animation_sea_lion.gif" width="560" alt="Sea lion strikes through a grammar mistake">
 
 **Raccoon – code**
 
-<img src="docs/images/animation_waschbaer.gif" width="560" alt="Raccoon strikes through a code error in Helix">
+<img src="docs/images/animation_raccoon.gif" width="560" alt="Raccoon strikes through a code error in Helix">
 
-*(Preview of the planned animation. The examples are German, since German and English are both supported.)*
+*(Preview of the planned animation.)*
 
 ## Features
 
@@ -54,10 +54,10 @@ sudo apt install tesseract-ocr tesseract-ocr-deu
 pip install -r requirements.txt
 
 # text recognition only
-python -m thommy.pruefdienst screenshot.png --nur-ocr
+python -m thommy.service screenshot.png --ocr-only
 
 # text recognition + checking (requires a running LanguageTool server)
-python -m thommy.pruefdienst screenshot.png
+python -m thommy.service screenshot.png
 ```
 
 See the [installation guide](docs/installation.md) for setting up LanguageTool.

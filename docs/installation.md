@@ -47,8 +47,8 @@ Use `--languagetool` to point it at a different address.
 ## 4. Try it
 
 ```bash
-python -m thommy.pruefdienst screenshot.png --nur-ocr
-python -m thommy.pruefdienst screenshot.png
+python -m thommy.service screenshot.png --ocr-only
+python -m thommy.service screenshot.png
 ```
 
 ## A note on Wayland

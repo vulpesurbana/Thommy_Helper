@@ -23,5 +23,7 @@ international bleiben); mit dem Nutzer weiterhin Deutsch sprechen.
 - Davon abhängig: Overlay als GNOME-Shell-Erweiterung oder als eigenes Fenster (PySide6)
 - Welches Tier bei welcher Fehlerart
 
+Code, Bezeichner und Kommentare sind auf Englisch.
+
 Siehe README.md und docs/ (architecture.md, checker-service.md, animals.md,
 development.md, installation.md) für Konzept, Architektur und Fahrplan.

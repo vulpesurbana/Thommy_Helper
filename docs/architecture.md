@@ -28,9 +28,9 @@
 | Building block | File | Status |
 |---|---|---|
 | Text recognition | `thommy/ocr.py` | done |
-| Text checking | `thommy/pruefer.py` | done (LanguageTool) |
-| Checker service | `thommy/pruefdienst.py` | done |
-| Animals | `assets/tiere/` | done |
+| Text checking | `thommy/checkers.py` | done (LanguageTool) |
+| Checker service | `thommy/service.py` | done |
+| Animals | `assets/animals/` | done |
 | Overlay | – | open |
 | LSP proxy for Helix | – | open |
 
